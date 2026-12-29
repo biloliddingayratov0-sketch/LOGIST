@@ -1,0 +1,21 @@
+(panel) {
+	@backend path /api/* /ws/*
+	handle @backend {
+		reverse_proxy backend:8000
+	}
+	handle {
+		try_files {path} /index.html
+		file_server
+	}
+	header X-Content-Type-Options nosniff
+}
+
+{$ADMIN_DOMAIN} {
+	root * /srv/admin
+	import panel
+}
+
+{$DIRECTOR_DOMAIN} {
+	root * /srv/director
+	import panel
+}

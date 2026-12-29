@@ -1,0 +1,10 @@
+.env
+**/.env
+.env.production
+node_modules/
+dist/
+.expo/
+__pycache__/
+.venv/
+telegram-bot/logs/
+backend/local.sqlite3

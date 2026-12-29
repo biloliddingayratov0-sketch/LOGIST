@@ -1,0 +1,33 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@theme{--color-blue-50:#ecf8f9;--color-blue-100:#d3eef1;--color-blue-200:#a9dde3;--color-blue-300:#72c3cd;--color-blue-400:#3aa3b0;--color-blue-500:#13808f;--color-blue-600:#0b6775;--color-blue-700:#0b535f;--color-blue-800:#0e444e;--color-blue-900:#103942;--color-blue-950:#07262d;--color-slate-50:#f5f7f8;--color-slate-100:#ebeff1;--color-slate-200:#dbe2e6;--color-slate-300:#c2cdd3;--color-slate-400:#8b9ba5;--color-slate-500:#5f7180;--color-slate-600:#485866;--color-slate-700:#364450;--color-slate-800:#222e38;--color-slate-900:#151e26;--color-slate-950:#0c1318;}
+
+:root{color-scheme:light;--surface:#fff;--line:#dbe2e6;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--info:#1d4ed8}
+.dark{color-scheme:dark;--surface:#151e26;--line:#2a3843;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--info:#60a5fa}
+body{font-family:"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+aside{background:#0b2a31!important}
+aside a{display:flex;align-items:center;gap:.65rem;font-size:.875rem;transition:background-color .18s}
+aside a:hover{background:#ffffff12}
+aside a.bg-blue-600{background:#ffffff1f;box-shadow:inset 3px 0 #fbbf24}
+header{position:sticky;top:0;z-index:1100;background:var(--surface)}
+button,input,select,textarea{transition:background-color .18s,border-color .18s,transform .15s}
+button:not(:disabled){cursor:pointer}button:active:not(:disabled){transform:scale(.97)}
+:focus-visible{outline:2px solid #13808f;outline-offset:2px}
+main>*{animation:in .2s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}
+.overflow-x-auto{background:var(--surface);border:1px solid var(--line);border-radius:.75rem}
+thead{background:color-mix(in srgb,var(--line) 40%,transparent)}
+tbody tr{border-top:1px solid var(--line);transition:background-color .15s}tbody tr:hover{background:color-mix(in srgb,#13808f 8%,transparent)}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:.75rem;padding:1rem;color:var(--tone,#13808f);transition:border-color .18s,transform .18s}
+.kpi:hover{border-color:var(--tone,#13808f);transform:translateY(-2px)}
+.kpi p:first-child{display:flex;justify-content:space-between;font-size:.875rem}.kpi p+p{font-size:1.875rem;font-weight:700;color:CanvasText}
+.badge{--c:var(--info);display:inline-flex;align-items:center;gap:.35rem;border-radius:99px;padding:.15rem .6rem;font-size:.75rem;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent)}
+.badge::before{content:"";width:.4rem;height:.4rem;border-radius:50%;background:currentColor}
+.badge:is([data-s=DELIVERED],[data-s=COMPLETED],[data-s=ACTIVE],[data-s=PAID],[data-s=AVAILABLE]){--c:var(--ok)}
+.badge:is([data-s=NEW],[data-s=ASSIGNED],[data-s=IN_TRANSIT],[data-s=PICKUP]){--c:var(--info)}
+.badge:is([data-s=PENDING],[data-s=BUSY],[data-s=MAINTENANCE]){--c:var(--warn)}
+.badge:is([data-s=CANCELLED],[data-s=FAILED],[data-s=INACTIVE]){--c:var(--bad)}
+.live{--c:var(--warn)}.live[data-on=true]{--c:var(--ok)}.live[data-on=true]::before{animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{from{box-shadow:0 0 0 0 currentColor}to{box-shadow:0 0 0 7px transparent}}
+.skeleton{height:9rem;border-radius:.75rem;background:linear-gradient(90deg,#8881 25%,#8883 50%,#8881 75%) 0/200% 100%;animation:shine 1.2s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
